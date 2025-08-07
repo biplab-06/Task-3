@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multi-Feature Web App - Quiz | Carousel | Weather | Jokes</title>
+    <link rel="stylesheet" href="t3.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Navigation -->
+        <nav class="navbar">
+            <div class="nav-container">
+                <button class="nav-btn active" onclick="showSection('quiz')">🧠 Quiz</button>
+                <button class="nav-btn" onclick="showSection('carousel')">🖼️ Gallery</button>
+                <button class="nav-btn" onclick="showSection('weather')">🌤️ Weather</button>
+                <button class="nav-btn" onclick="showSection('jokes')">😂 Jokes</button>
+            </div>
+        </nav>
+
+        <!-- Quiz Section -->
+        <section id="quiz" class="app-section active">
+            <h2 class="section-title">🧠 Interactive Quiz</h2>
+            <div class="quiz-container">
+                <div class="quiz-header">
+                    <div class="quiz-question" id="question">Loading question...</div>
+                    <div class="quiz-progress">
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progress-fill"></div>
+                        </div>
+                        <span class="question-counter" id="question-counter">1 / 10</span>
+                    </div>
+                </div>
+                
+                <div class="quiz-body" id="quiz-body">
+                    <div class="quiz-options" id="quiz-options">
+                        <!-- Options populated by JavaScript -->
+                    </div>
+                    <button class="quiz-btn" id="next-btn" onclick="nextQuestion()" disabled>Next Question</button>
+                </div>
+
+                <div class="quiz-result" id="quiz-result" style="display: none;">
+                    <h3>🎉 Quiz Complete!</h3>
+                    <p id="final-score"></p>
+                    <button class="quiz-btn" onclick="restartQuiz()">🔄 Restart Quiz</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Image Carousel Section -->
+        <section id="carousel" class="app-section">
+            <h2 class="section-title">🖼️ Image Gallery</h2>
+            <div class="carousel-container">
+                <div class="carousel-wrapper">
+                    <div class="carousel-slide active">
+                        <div class="slide-content">
+                            <div class="slide-image">🌅</div>
+                            <h3 class="slide-title">Golden Sunrise</h3>
+                            <p class="slide-description">Beautiful morning light breaking through the horizon</p>
+                        </div>
+                    </div>
+                    <div class="carousel-slide">
+                        <div class="slide-content">
+                            <div class="slide-image">🏔️</div>
+                            <h3 class="slide-title">Mountain Peak</h3>
+                            <p class="slide-description">Majestic snow-capped mountains reaching for the sky</p>
+                        </div>
+                    </div>
+                    <div class="carousel-slide">
+                        <div class="slide-content">
+                            <div class="slide-image">🌊</div>
+                            <h3 class="slide-title">Ocean Waves</h3>
+                            <p class="slide-description">Peaceful blue waters meeting the endless horizon</p>
+                        </div>
+                    </div>
+                    <div class="carousel-slide">
+                        <div class="slide-content">
+                            <div class="slide-image">🌲</div>
+                            <h3 class="slide-title">Forest Trail</h3>
+                            <p class="slide-description">Serene pathway through ancient woodland</p>
+                        </div>
+                    </div>
+                    <div class="carousel-slide">
+                        <div class="slide-content">
+                            <div class="slide-image">🌸</div>
+                            <h3 class="slide-title">Cherry Blossoms</h3>
+                            <p class="slide-description">Delicate pink flowers celebrating spring's arrival</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <button class="carousel-nav carousel-prev" onclick="changeSlide(-1)">❮</button>
+                <button class="carousel-nav carousel-next" onclick="changeSlide(1)">❯</button>
+                
+                <div class="carousel-indicators">
+                    <span class="carousel-indicator active" onclick="goToSlide(0)"></span>
+                    <span class="carousel-indicator" onclick="goToSlide(1)"></span>
+                    <span class="carousel-indicator" onclick="goToSlide(2)"></span>
+                    <span class="carousel-indicator" onclick="goToSlide(3)"></span>
+                    <span class="carousel-indicator" onclick="goToSlide(4)"></span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Weather App Section -->
+        <section id="weather" class="app-section">
+            <h2 class="section-title">🌤️ Weather App</h2>
+            <div class="weather-container">
+                <div class="weather-search">
+                    <input type="text" id="city-input" class="weather-input" placeholder="Enter city name (e.g., London, Tokyo, New York)">
+                    <button class="weather-btn" onclick="getWeather()">🔍 Get Weather</button>
+                </div>
+                
+                <div class="loading" id="weather-loading">
+                    <div class="spinner"></div>
+                    <p>Fetching weather data...</p>
+                </div>
+                
+                <div class="weather-display" id="weather-display">
+                    <div class="weather-icon">🌤️</div>
+                    <h3>Weather Dashboard</h3>
+                    <p>Enter a city name to get real-time weather information</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Joke App Section -->
+        <section id="jokes" class="app-section">
+            <h2 class="section-title">😂 Joke Generator</h2>
+            <div class="joke-container">
+                <div class="joke-display" id="joke-display">
+                    <div class="joke-text">Click a button below to get a hilarious joke! 😄</div>
+                </div>
+                
+                <div class="loading" id="joke-loading">
+                    <div class="spinner"></div>
+                    <p>Loading joke...</p>
+                </div>
+                
+                <div class="joke-controls">
+                    <button class="joke-btn" onclick="getRandomJoke()">🎲 Random Joke</button>
+                    <button class="joke-btn" onclick="getProgrammingJoke()">💻 Programming Joke</button>
+                    <button class="joke-btn" onclick="getDadJoke()">👨 Dad Joke</button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script src="t3.js"></script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'96b8bfd0721c7a0d',t:'MTc1NDU5MDQyMS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
